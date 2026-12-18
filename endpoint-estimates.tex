@@ -1,0 +1,144 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage[hmargin=28mm,vmargin=26mm]{geometry}
+\usepackage[unicode,hidelinks,pdftitle={Quantitative estimates near an endpoint},pdfauthor={Mingchang Liu}]{hyperref}
+\newtheorem{proposition}{Proposition}
+\renewcommand{\theproposition}{S\arabic{proposition}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Quantitative estimates near an endpoint\par}
+\medskip
+Supplement to \emph{Karlin's endpoint conjecture for intermediate derivatives}\\[4pt]
+Mingchang Liu
+\end{center}
+For \(L\ge2s_n\), Theorem~A gives a strict loss at each interior
+point. When \(n\ge4\), the two highest orders admit a quantitative
+bound independent of \(n\). For \(1\le k\le n-2\), near equality
+close to either endpoint forces \(|f^{(k+1)}|\) away from zero.
+
+We use the notation of the paper. On \([0,L]\) both \(f\) and its
+\(n\)th derivative are bounded in modulus by one, and \(f^{(n-1)}\)
+is absolutely continuous. Write \(s_n=(2^{n-1}n!)^{1/n}\),
+\(m_k(x;L)=\sup_f|f^{(k)}(x)|\) and \(M_k(L)=m_k(L;L)\).
+Take the right-end spline \(P\) and its retained contacts as in Lemma~2.1.
+References without the prefix S are to the paper.
+
+\begin{proposition}[Two highest orders]\label{fxtra:distance}
+Let \(n\ge4\), \(L\ge2s_n\), \(q\in\{1,2\}\), \(k=n-q\) and
+\(0\le d\le L/2\). Put \(s=s_n\), \(y=d/s\). Then
+\begin{align}
+ 0&\le \frac{m_k(L-d;L)-P^{(k)}(L-d)}{s^q}
+      \le (6y)^n\qquad (0\le y\le1/100),\label{fxtra:remainder}\\
+ \frac{M_k(L)-m_k(L-d;L)}{s^q}&\ge
+        \frac{\min(y,1)}{50000}.\label{fxtra:location}
+\end{align}
+In particular the right derivative of the gap
+\(M_k(L)-m_k(L-d;L)\) at \(d=0\) is \(1\) for \(q=1\)
+and \(M_{n-1}(L)\) for \(q=2\).
+\end{proposition}
+
+\begin{proof}
+\emph{The last segment.}
+Write \(m=n-1\). For \(0<t\le s/4\), either sign of the nodal
+measure of order \(m\) has mass at most \(s/2\), by
+(3.1) and annihilation of constants. Consequently
+\[
+ |1-K_m(L-t)|\le\frac{s t^m}{2m!}\le n/2^n<1 .
+\]
+The kernels vanish at the knots, so there is no knot in this terminal
+interval. Lemma~2.4 places at most \(1+n/4\) retained
+contacts there, since \(\arccos(3/4)<\pi/4\). In particular
+\(z_0<L-s/4\).
+
+\emph{Signs of the weights.}
+Consider a cardinal spline or \(H_v\) with \(v\le L-s/4\).
+For its nonzero last piece \(R\), (2.4) gives
+\[
+ |R^{(m-1)}(L)|\ge (s/12)|R^{(m)}(L)|.
+\]
+Indeed the highest monomial of the quotient gives a product of
+\(m\) linear factors. At least \(m-(1+n/4)\ge m/3\) have roots
+at distance at least \(s/4\), counting repetitions of the left
+end of the piece. If the degree is below \(m\), the estimate is automatic. Otherwise the coefficient of degree \(m-1\) in \(t-L\),
+divided by the leading coefficient, is at least the sum of these
+distances. Lower monomials can only increase it. Thus for
+\(d\le s/100\) the two highest derivatives keep their signs at
+\(L-d\), by the exact linear Taylor formula.
+
+\emph{The change in the kernel.}
+For \(v=L-t\) with \(0<t<s/4\) the top derivative of \(P\) is one.
+In (2.2) at \(L-d\) the kernel of order \(m\) has source
+\(\mathbf1_{\{t>d\}}\). Only \(t\le d\) can give a negative kernel.
+For order \(m-1\) the source is \((t-d)_+\), and the nodal weights
+are \(\mu_{i,m-1}-d\mu_{i,m}\). Their contribution to the kernel
+has modulus at most
+\[
+ (s^2/4+ds/2)\frac{t^m}{m!}\le0.51t ,
+\]
+by (3.1) and \(n2^{3-n}\le2\). Indeed, the sum of the shifted weights
+is zero and their total variation is at most \(s^2/2+ds\).
+Thus a negative kernel requires \(t<3d\).
+By the sign comparison just proved, the cost of the formula exceeds its value on \(P\) by twice the
+integral of the negative part on this terminal interval. The
+respective excesses are bounded by
+\[
+ s\,d^n/n!,\qquad 2(s^2/4+ds/2)(3d)^n/n! .
+\]
+Since \(s^n=2^{n-1}n!\), these prove \eqref{fxtra:remainder}.
+The losses for \(P\) itself are \(d\) and
+\(M_{n-1}(L)d-d^2/2\), respectively. As \(M_{n-1}(L)\ge s/2\)
+and \((6y)^n\le0.0013y\) here, the normalized gap is at least
+\(0.49y\).
+
+\emph{The rest of the interval.}
+It remains to maximize \(|f^{(k)}|\) on
+\([s/100,L-s/100]\). It suffices to prove a normalized gap of \(1/50000\) at this maximum
+since \(\min(y,1)\le1\). The new endpoints are covered. At an
+interior positive maximum we use stationarity only for \(q=2\).
+Reflect to take \(d\le L/2\) and use \(a,\gamma_q\) from the proof
+of Proposition~3.1. For \(1/100\le y\le\gamma_q-1/5000\),
+the integral estimate there bounds the gap divided by \(s^q\)
+from below by
+\[
+ \begin{cases}
+ (1/q-1/n)y^q,&d\le a,\\
+ (\gamma_q^q-y^q)/q,&d>a .
+ \end{cases}
+\]
+Both exceed \(1/50000\), since \(\gamma_q\ge3/10\).
+For \(y\ge\gamma_q-1/5000\) use (3.3)
+with \(\gamma_q\) decreased by \(1/5000\). This raises the bound
+by at most \(1/5000\), as its dependence on the cutoff is
+\(1\)-Lipschitz for \(0<u\le1\). For \(q=1\) this follows from
+the reverse triangle inequality and for \(q=2\) by differentiation. In each row for \(n\ge4\) the
+last column exceeds \(B_q\) by at least \(1/2500\), with
+\(1/8-623/5000=1/2500\) in the last row. This proves
+\eqref{fxtra:location}.
+\end{proof}
+
+
+\begin{proposition}[Near-stationary values]
+Fix \(n\ge3\) and \(1\le k\le n-2\). There are \(a,c>0\), independent
+of \(L\ge2s_n\), such that every admissible \(f\) satisfies
+\[
+ \min(t,L-t)\le a,\quad |f^{(k+1)}(t)|\le c
+ \quad\Longrightarrow\quad |f^{(k)}(t)|\le M_k(L)-c .
+\]
+\end{proposition}
+\begin{proof}
+Otherwise, by reflection and a change of sign, we could find a sequence
+of lengths and functions with \(t=L-d\), \(d\to0\),
+\(f^{(k+1)}(t)\to0\) and \(f^{(k)}(t)\ge M_k(L)-o(1)\).
+Both derivatives have Lipschitz constants bounded in terms of \(n\)
+alone by restriction to critical intervals, using the top derivative
+bound if \(k=n-2\). Hence the endpoint deficit \(e_k=M_k(L)-f^{(k)}(L)\)
+tends to zero. By Theorem~9.1 with \(q=n-k\),
+\(e_{k+1}=O_n(e_k^{(q-1)/q})\) uniformly in \(L\), so
+\(M_{k+1}(L)-f^{(k+1)}(L)\to0\) as well.
+This would give \(M_{k+1}(L)\to0\). But with \(b=(2n!)^{1/n}\) the
+test function \(-1+(t-L+b)_+^n/n!\) gives
+\(M_{k+1}(L)\ge b^{n-k-1}/(n-k-1)!\).
+\end{proof}
+\end{document}
